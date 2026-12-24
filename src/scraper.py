@@ -53,7 +53,7 @@ def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
 if __name__ == "__main__":
     urlendpoint = "https://www.getonbrd.com/api/v0/search/jobs"
     #termino = input("Puesto o área que quieres buscar: \n")
-    TERMINOS = ["data","machine learning", "ai", "ai engineer", "inteligencia artificial"]
+    TERMINOS = ["data","machine learning", "ai", "ai engineer", "inteligencia artificial", "AI"]
     
     
     con = conectar()
@@ -72,16 +72,6 @@ if __name__ == "__main__":
     
     con.commit()
     print("En la base:", con.execute("SELECT COUNT(*) FROM vacantes").fetchone()[0])
-    print("-"*50)
-    for categoria, total in con.execute("""
-                                        SELECT json_extract(vacant_raw, '$.attributes.category_name') AS categoria,
-                                                COUNT(*) AS total
-                                                FROM vacantes
-                                                GROUP BY categoria
-                                                ORDER BY total DESC;
-                                        """):
-        print(categoria, total)
-    
     con.close()
     
     
