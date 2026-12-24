@@ -1,4 +1,7 @@
 .env
-.venv
-.github
+.venv/
+.github/
 radar.db
+__pycache__/
+data/
+*.db
