@@ -53,7 +53,7 @@ def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
 if __name__ == "__main__":
     urlendpoint = "https://www.getonbrd.com/api/v0/search/jobs"
     #termino = input("Puesto o área que quieres buscar: \n")
-    TERMINOS = ["data","machine learning", "ai", "ai engineer", "inteligencia artificial", "AI"]
+    TERMINOS = ["data","machine learning", "ai", "ai engineer", "inteligencia artificial", "ia"]
     
     
     con = conectar()
