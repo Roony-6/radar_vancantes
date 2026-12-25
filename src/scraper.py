@@ -32,7 +32,10 @@ def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
     total_paginas = 1  
 
     while pagina <= total_paginas:
-        parametros = {"query": termino, "per_page": por_pagina, "page": pagina}
+        parametros = {"query": termino,
+                      "per_page": por_pagina,
+                      "page": pagina,
+                      "expand":'["company","seniority","modality","location_regions","location_tenants"]'}
         datos = recibir_datos(url=url, parametros=parametros)
 
         if datos is None:
