@@ -12,6 +12,6 @@ con.close()
 
 #consulta2(con=con)
 
-#Vacantes por seniority. Imprime primero vacante["attributes"]["seniority"] y encuentra la ruta. Probablemente se parece a la de empresa.
+#Vacantes por seniority.
 print(vacante["attributes"]["seniority"])
 #consulta3(con=con)
