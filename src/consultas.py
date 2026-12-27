@@ -56,6 +56,16 @@ def v_publicadas_por_semana(con):
         """
         ejecutar(con=con,titulo= "Vacantes publicadas por semana",sentencia_sql= sentencia ) 
 
+def ver_corridas(con):
+    sentencia = """
+    SELECT termino, ejecutado_en, encontradas, nuevas, completa
+    FROM runs_ingesta
+    ORDER BY id DESC
+    LIMIT 15;
+    """
+    ejecutar(con, "Ver las corridas del scraper", sentencia_sql=sentencia)
+
+
 if __name__ == "__main__":
     con = conectar()
     contar_por_empresa(con)
@@ -63,4 +73,5 @@ if __name__ == "__main__":
     contar_por_seniority(con)
     porcentaje_salario(con)
     v_publicadas_por_semana(con)
+    ver_corridas(con)
     con.close()

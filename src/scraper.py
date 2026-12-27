@@ -1,6 +1,6 @@
 import httpx
 import time
-from db import conectar, crear_tablas, guardar_vacante
+from db import conectar, crear_tablas, guardar_vacante, contar_vacantes, registrar_run
 from config import URL_BUSQUEDA, TERMINOS, EXPAND
 
 def recibir_datos(url: str, parametros: dict) -> dict | list | None:
@@ -25,12 +25,13 @@ def recibir_datos(url: str, parametros: dict) -> dict | list | None:
         return None
     
     
-def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
+def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> tuple[list, bool]:
     '''
     Recolecta todas las páginas de vacantes para un término de búsqueda
     Itera sobre cada paginacion de la llmada de la api
     '''
     vacantes = []
+    completa = True
     pagina = 1
     total_paginas = 1  
 
@@ -43,6 +44,7 @@ def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
 
         if datos is None:
             print(f"Falló la página {pagina}. La lista está incompleta.")
+            completa = False
             break
 
         vacantes.extend(datos["data"])
@@ -53,27 +55,25 @@ def recolectar_vacantes(url: str, termino: str, por_pagina: int = 100) -> list:
         if pagina <= total_paginas:
             time.sleep(1)
 
-    return vacantes
+    return vacantes, completa
     
     
-if __name__ == "__main__":    
-    
+if __name__ == "__main__":
     con = conectar()
     crear_tablas(conexion=con)
-    
-    vacantes = []
+
     for termino in TERMINOS:
-        vacantes.extend( recolectar_vacantes(url=URL_BUSQUEDA, termino=termino))
-        ids_distintos = {vac["id"] for vac in vacantes}
-        print("Total:", len(vacantes))
-        print("Ids distintos:", len(ids_distintos))
-    
-    
-    for vac in vacantes:
-        guardar_vacante(conexion=con, vacante=vac)
-    
-    con.commit()
-    print("En la base:", con.execute("SELECT COUNT(*) FROM vacantes").fetchone()[0])
+        antes = contar_vacantes(con)
+        vacantes, completa = recolectar_vacantes(url=URL_BUSQUEDA, termino=termino)
+
+        for vac in vacantes:
+            guardar_vacante(conexion=con, vacante=vac)
+
+        nuevas = contar_vacantes(con) - antes
+        registrar_run(con, termino, len(vacantes), nuevas, completa)
+        con.commit()
+        print(f"{termino}: {len(vacantes)} encontradas, {nuevas} nuevas")
+        time.sleep(1)
+
+    print("En la base:", contar_vacantes(con))
     con.close()
-    
-    

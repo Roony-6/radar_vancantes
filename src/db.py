@@ -26,6 +26,16 @@ def crear_tablas(conexion):
                          CONSTRAINT exid_fuente UNIQUE (fuente, external_id)
                      )
                      """)
+    conexion.execute("""
+                    CREATE TABLE IF NOT EXISTS runs_ingesta(
+                    id INTEGER PRIMARY KEY,
+                    termino TEXT NOT NULL,
+                    ejecutado_en TEXT NOT NULL,
+                    encontradas INTEGER NOT NULL,
+                    nuevas INTEGER NOT NULL,
+                    completa INTEGER NOT NULL
+                    )
+    """)
     
 def guardar_vacante(conexion, vacante):
     atributos = vacante["attributes"]
@@ -65,4 +75,14 @@ def guardar_vacante(conexion, vacante):
             vacant_raw = excluded.vacant_raw,
             vista_en = excluded.vista_en
     """, valores)
+
+def registrar_run(conexion, termino, encontradas, nuevas, completa):
+    ahora = datetime.now(timezone.utc).isoformat()
+
+    conexion.execute("""
+        INSERT INTO runs_ingesta (termino, ejecutado_en, encontradas, nuevas, completa)
+        VALUES (?, ?, ?, ?, ?)
+    """, (termino, ahora, encontradas, nuevas, completa))    
     
+def contar_vacantes(conexion):
+    return conexion.execute("SELECT COUNT(*) FROM vacantes").fetchone()[0]
