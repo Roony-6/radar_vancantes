@@ -1,9 +1,10 @@
 import json
 import sqlite3
 from datetime import datetime, timezone
+from config import RUTA_DB
 
 def conectar():
-    conexion = sqlite3.connect("./data/radar.db")
+    conexion = sqlite3.connect(RUTA_DB)
     return conexion
 
 def crear_tablas(conexion):
