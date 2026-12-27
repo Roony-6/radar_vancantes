@@ -63,7 +63,7 @@ if __name__ == "__main__":
     
     vacantes = []
     for termino in TERMINOS:
-        vacantes.extend( recolectar_vacantes(url=URL_BUSQUEDA, termino=TERMINOS))
+        vacantes.extend( recolectar_vacantes(url=URL_BUSQUEDA, termino=termino))
         ids_distintos = {vac["id"] for vac in vacantes}
         print("Total:", len(vacantes))
         print("Ids distintos:", len(ids_distintos))
