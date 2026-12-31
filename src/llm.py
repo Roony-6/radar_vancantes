@@ -41,8 +41,11 @@ def extraer(texto):
             response_schema=VacanteExtraida,
         ),
     )
-    print(respuesta.usage_metadata)
-    return VacanteExtraida.model_validate_json(respuesta.text)
+    resultado =  VacanteExtraida.model_validate_json(respuesta.text)
+    return resultado, respuesta.usage_metadata
+    
+    
+    
     
 if __name__ == "__main__":
     import json
