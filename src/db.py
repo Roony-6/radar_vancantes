@@ -83,20 +83,21 @@ def guardar_vacante(conexion, vacante):
     )
 
     conexion.execute("""
-        INSERT INTO vacantes (
-            fuente, external_id, titulo, url, publicada_en,
-            salario_min, salario_max, vacant_raw, capturada_en, vista_en
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT (fuente, external_id) DO UPDATE SET
-            titulo = excluded.titulo,
-            url = excluded.url,
-            publicada_en = excluded.publicada_en,
-            salario_min = excluded.salario_min,
-            salario_max = excluded.salario_max,
-            vacant_raw = excluded.vacant_raw,
-            vista_en = excluded.vista_en
-    """, valores)
+                    INSERT INTO vacantes (
+                        fuente, external_id, titulo, url, publicada_en,
+                        salario_min, salario_max, vacant_raw, capturada_en, vista_en
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT (fuente, external_id) DO UPDATE SET
+                        titulo = excluded.titulo,
+                        url = excluded.url,
+                        publicada_en = excluded.publicada_en,
+                        salario_min = excluded.salario_min,
+                        salario_max = excluded.salario_max,
+                        vacant_raw = excluded.vacant_raw,
+                        vista_en = excluded.vista_en""",
+                    
+                    valores)
 
 def registrar_run(conexion, termino, encontradas, nuevas, completa):
     ahora = datetime.now(timezone.utc).isoformat()
